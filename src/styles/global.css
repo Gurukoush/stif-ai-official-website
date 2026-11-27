@@ -1,0 +1,293 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-oled-black);
+  color: var(--color-soft-white);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-oled-black);
+  color: var(--color-soft-white);
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ambient Page Canvas & Violet Aura */
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 65% 45% at 75% 8%, rgba(91, 55, 152, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 15% 55%, rgba(33, 26, 48, 0.45), transparent 75%),
+    var(--color-oled-black);
+}
+
+.main-content {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Shared Typography Primitives */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted-text);
+}
+
+.eyebrow--violet {
+  color: var(--color-lavender);
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--color-soft-white);
+  margin: 0;
+}
+
+.editorial-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.text-violet {
+  color: var(--color-lavender);
+}
+
+.lead-copy {
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  color: var(--color-chrome-silver);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Pill CTA Buttons matching design frames */
+.btn-lavender {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lavender);
+  color: var(--color-oled-black);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--color-lavender);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-lavender:hover {
+  background-color: var(--color-lavender-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(197, 163, 245, 0.28);
+}
+
+.btn-ghost-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(13, 11, 20, 0.8);
+  color: var(--color-soft-white);
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-ghost-pill:hover {
+  border-color: var(--color-lavender);
+  background-color: rgba(33, 26, 48, 0.65);
+  transform: translateY(-1px);
+}
+
+/* Numbered 01 / 02 / 03 hairline list matching frames 04-23 */
+.pillar-list {
+  list-style: none;
+  margin: 28px 0 32px;
+  padding: 0;
+  border-top: 1px solid var(--color-subtle-line);
+}
+
+.pillar-list__item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-subtle-line);
+  font-size: 0.95rem;
+  color: var(--color-chrome-silver);
+}
+
+.pillar-list__num {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-lavender);
+  letter-spacing: 0.08em;
+}
+
+/* Illustrative Artwork Caption matching frames 04-23 */
+.artwork-caption {
+  margin-top: 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(192, 192, 202, 0.56);
+}
+
+/* Hairline Editorial Card */
+.editorial-card {
+  background: linear-gradient(160deg, rgba(20, 16, 32, 0.82), rgba(9, 13, 16, 0.92));
+  border: 1px solid var(--color-lavender-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.editorial-card:hover {
+  border-color: var(--color-lavender);
+  box-shadow: 0 20px 54px rgba(33, 26, 48, 0.55);
+}
+
+/* Image Zoom on Hover */
+.image-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(197, 163, 245, 0.18);
+  background-color: var(--color-deep-charcoal);
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease-editorial);
+}
+
+.image-frame:hover img,
+.editorial-card:hover .image-frame img {
+  transform: scale(1.035);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms var(--ease-editorial), transform 650ms var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section spacing */
+.section-block {
+  position: relative;
+  padding-block: clamp(72px, 8vw, 118px);
+}
+
+.section-header-split {
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+/* Flowing violet accent divider */
+.violet-wave-divider {
+  width: 100%;
+  height: 46px;
+  display: block;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .image-frame img,
+  .btn-lavender,
+  .btn-ghost-pill,
+  .editorial-card {
+    transition: none;
+  }
+
+  .image-frame:hover img,
+  .editorial-card:hover .image-frame img {
+    transform: none;
+  }
+}

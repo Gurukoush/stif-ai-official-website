@@ -1,0 +1,163 @@
+.page-hero-section {
+  padding-top: clamp(44px, 6vw, 84px);
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+
+.detail-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.detail-card {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-subtle-line);
+  background: linear-gradient(160deg, rgba(20, 16, 32, 0.72), rgba(9, 13, 16, 0.9));
+}
+
+.detail-card__step {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-lavender);
+  margin-bottom: 10px;
+}
+
+.detail-card__title {
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.detail-card__text {
+  font-size: 0.9rem;
+  color: var(--color-muted-text);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Interactive Workflow Stepper */
+.workflow-interactive {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 24px;
+  align-items: stretch;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(197, 163, 245, 0.22);
+  background: rgba(11, 9, 18, 0.86);
+}
+
+.workflow-tabs {
+  display: grid;
+  gap: 10px;
+}
+
+.workflow-tab {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-subtle-line);
+  background: rgba(17, 14, 28, 0.6);
+  color: var(--color-chrome-silver);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.workflow-tab:hover,
+.workflow-tab--active {
+  border-color: var(--color-lavender);
+  background: rgba(197, 163, 245, 0.14);
+  color: var(--color-soft-white);
+}
+
+.workflow-stage-panel {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(197, 163, 245, 0.18);
+  background: radial-gradient(circle at 80% 20%, rgba(197, 163, 245, 0.14), rgba(5, 5, 7, 0.95));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Safe Circle QR Concept Mockup */
+.qr-concept-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(197, 163, 245, 0.24);
+  background: linear-gradient(135deg, rgba(33, 26, 48, 0.55), rgba(9, 13, 16, 0.95));
+}
+
+.qr-card-frame {
+  width: 170px;
+  height: 170px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #050507;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Legal & Longform Pages */
+.legal-article {
+  max-width: 780px;
+}
+
+.legal-article h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 32px 0 10px;
+  color: var(--color-soft-white);
+}
+
+.legal-article p,
+.legal-article li {
+  color: var(--color-chrome-silver);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.legal-notice-banner {
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(197, 163, 245, 0.35);
+  background: rgba(197, 163, 245, 0.08);
+  color: var(--color-lavender-bright);
+  font-size: 0.88rem;
+  margin: 20px 0 28px;
+}
+
+.not-found-box {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 72px;
+}
+
+@media (max-width: 960px) {
+  .detail-grid-3,
+  .workflow-interactive {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .qr-concept-box {
+    grid-template-columns: 1fr;
+  }
+}

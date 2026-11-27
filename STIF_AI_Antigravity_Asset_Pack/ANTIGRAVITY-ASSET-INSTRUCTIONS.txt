@@ -1,0 +1,18 @@
+STIF AI — V3 EXACT ASSET OVERRIDE (append to master prompt)
+Use the extracted assets folder in the current Antigravity workspace. Do not recreate the project if it exists. These normalized paths override the approximate filenames in V3. All 24 new images are valid. Do not search for replacements or regenerate them.
+Hero: assets/STIF-AI-Hero-Final-Reference.png (visual reference only); assets/download.jpg (portrait source). A clean composite hero background is NOT included; do not flatten the reference or degrade it to reconstruct the artwork. Report this missing background before final launch.
+Section 02: assets/STIF-AI-Section-02-Reference.png (visual reference only); assets/k2.jpg, assets/k3.jpg, assets/k4.jpg in order.
+Safe Circle: assets/safe-circle-1.png, assets/safe-circle-2.jpg.
+FIT LOOP: assets/fit-loop-1.jpg, assets/fit-loop-2.jpg (use the second image as primary for the separate Fitness & Wellness industry page).
+FASHION LOOP: assets/fashion-loop-1.jpg, assets/fashion-loop-2.jpg.
+TTD: assets/ttd.jpg.
+E-commerce: assets/ecommerce.jpg.
+Healthcare: assets/healthcare-1.jpg, assets/healthcare-2.jpg (illustrative science/community images, not actual patients).
+Education: assets/education-1.jpg, assets/education-2.jpg (illustrative, not verified SVCE campus photos).
+Retail: assets/retail-1.jpg, assets/retail-2.jpg.
+Automobile: assets/automobile-1.jpg, assets/automobile-2.jpg.
+Wealth Management: assets/wealth-1.jpg, assets/wealth-2.jpg.
+Strategy: assets/discover.jpg, assets/design.jpg, assets/deploy.jpg, assets/optimize.jpg in that order.
+About / vision and mission: assets/vision-mission.jpg. Contact: assets/contact.jpg.
+Use portrait imagery in split layouts or cards, not stretched into full-viewport backgrounds. Preserve original bytes, native resolution, image detail and colors. Use CSS object-fit with image-specific focal points. Build independent semantic HTML text and controls. All 24 images must be visibly mapped; use alternate photos on internal pages. No fabricated customer screenshots or real product interfaces. The asset pack contains no verified client screenshots or clean hero composite; label related imagery illustrative and confirm rights before publishing.
+Ensure dedicated /solutions/service, /solutions/work, /solutions/process routes, /work and /company/board-of-directors, /contact, /privacy and /terms. Preserve links from the full V2 requirements. Safe Circle live link: https://safecircle-app-six.vercel.app/ ; FIT LOOP: https://site-ebace95205304df49c01961791300674.freebuff.page/ ; SVCE project: https://stifai-x-college.pages.dev/ (only publish with permission). TONES FASHION and Fast Track Drive links are reference materials, not live links. FASHION LOOP and TTD in development; no fake website links or affiliations. No unapproved client claims. Use +91 9618597220 and stif.ai777@gmail.com, https://wa.me/919618597220, https://www.linkedin.com/in/guruprasad777/, https://www.instagram.com/stif_ai_/ . Leadership: P GURU REDDY, Founder & CEO; P SURENDRA, CVO; V SURENDRA, MD; use initials until real portraits provided. Implement functional navigation, search, email/WhatsApp enquiry handoff, keyboard controls, reduced motion. Do not require paid APIs or regenerate artwork. Compare actual browser rendering to design references, and report remaining assets, rights, legal approvals or launch blockers. Do not publish without approval.

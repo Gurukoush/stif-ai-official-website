@@ -1,0 +1,429 @@
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(640px, 100vh, 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-oled-black);
+}
+
+/* Full-bleed photographic artwork extending edge-to-edge */
+.hero-bg-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(98px, 12vh, 130px);
+  padding-bottom: clamp(46px, 6vh, 76px);
+  padding-inline: clamp(20px, 4.5vw, 72px);
+  overflow: hidden;
+}
+
+.hero-bg-media {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-bg-media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 38%;
+  user-select: none;
+}
+
+/* Subtle left contrast scrim only under text while keeping train & portrait crystal clear */
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 7, 0.78) 0%, rgba(5, 5, 7, 0.42) 34%, rgba(5, 5, 7, 0.05) 58%, transparent 100%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.42) 0%, transparent 18%, transparent 82%, rgba(5, 5, 7, 0.65) 100%);
+}
+
+.hero-content-rail {
+  position: relative;
+  z-index: 4;
+  max-width: 620px;
+}
+
+.hero-headline {
+  margin: 0 0 22px;
+  line-height: 0.96;
+}
+
+.hero-headline__serif {
+  display: block;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 6.1vw, 5.65rem);
+  color: var(--color-lavender);
+  letter-spacing: -0.025em;
+  text-shadow: 0 8px 34px rgba(5, 5, 7, 0.65);
+}
+
+.hero-headline__sans {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 6.5vw, 6.05rem);
+  color: var(--color-soft-white);
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+  text-shadow: 0 8px 34px rgba(5, 5, 7, 0.65);
+}
+
+.hero-subcopy {
+  max-width: 470px;
+  font-size: clamp(1rem, 1.22vw, 1.16rem);
+  color: rgba(245, 245, 245, 0.92);
+  margin: 0 0 32px;
+  line-height: 1.55;
+  text-shadow: 0 2px 14px rgba(5, 5, 7, 0.75);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-demo-btn {
+  padding: 15px 30px;
+  font-size: 0.96rem;
+}
+
+.hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-soft-white);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.hero-secondary-link__circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(197, 163, 245, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-lavender);
+  background: rgba(5, 5, 7, 0.48);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hero-secondary-link:hover {
+  color: var(--color-lavender);
+}
+
+.hero-secondary-link:hover .hero-secondary-link__circle {
+  transform: scale(1.06);
+  background: rgba(197, 163, 245, 0.2);
+  border-color: var(--color-lavender-bright);
+}
+
+/* Single Dotted Optical Curve + Hotspot matching Image 02 */
+.hero-optical-arc-wrap {
+  position: absolute;
+  left: 53.2%;
+  top: 19%;
+  width: 11.5%;
+  height: 44%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-optical-arc-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-hotspot {
+  position: absolute;
+  left: 54.4%;
+  top: 47.2%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-lavender-bright);
+  background: var(--color-lavender);
+  box-shadow: 0 0 0 7px rgba(197, 163, 245, 0.22), 0 0 26px rgba(197, 163, 245, 0.8);
+  padding: 0;
+  animation: hotspotPulse 2.8s ease-in-out infinite;
+  transition: transform var(--transition-fast);
+}
+
+.hero-hotspot:hover,
+.hero-hotspot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+@keyframes hotspotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(197, 163, 245, 0.2), 0 0 22px rgba(197, 163, 245, 0.72);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(197, 163, 245, 0.08), 0 0 32px rgba(197, 163, 245, 0.95);
+  }
+}
+
+.hero-hotspot-popover {
+  position: absolute;
+  left: 54.4%;
+  top: calc(47.2% + 22px);
+  transform: translateX(-50%);
+  z-index: 8;
+  width: 248px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(12, 10, 20, 0.94);
+  border: 1px solid rgba(197, 163, 245, 0.36);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+  font-size: 0.79rem;
+  color: var(--color-chrome-silver);
+  line-height: 1.45;
+}
+
+.hero-hotspot-popover strong {
+  display: block;
+  color: var(--color-lavender);
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Signature Interactive Optical Glass Bubble Cursor (Hero-only) */
+.hero-bubble-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 90px;
+  margin-left: -45px;
+  margin-top: -45px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+  border: 1.5px solid rgba(197, 163, 245, 0.78);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.45),
+    0 0 26px rgba(197, 163, 245, 0.25),
+    inset 0 2px 10px rgba(255, 255, 255, 0.42),
+    inset 0 -8px 16px rgba(148, 97, 232, 0.28);
+  transition: opacity 220ms ease;
+}
+
+.hero-bubble-cursor--visible {
+  opacity: 1;
+}
+
+.hero-bubble-cursor__magnifier {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  filter: contrast(1.06) saturate(1.08) brightness(1.06);
+}
+
+/* Specular glass crescent & subtle optical rim refraction */
+.hero-bubble-cursor__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(197, 163, 245, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, transparent 66%, rgba(197, 163, 245, 0.22) 94%, rgba(255, 255, 255, 0.35) 100%);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.16);
+}
+
+/* Trusted Businesses Marquee Strip (Frame 01 / Image 02) */
+.trusted-strip {
+  position: relative;
+  z-index: 6;
+  border-top: 1px solid rgba(197, 163, 245, 0.32);
+  border-bottom: 1px solid rgba(197, 163, 245, 0.28);
+  background:
+    radial-gradient(ellipse 60% 100% at 50% 100%, rgba(148, 97, 232, 0.22), transparent 72%),
+    linear-gradient(90deg, rgba(7, 6, 12, 0.96) 0%, rgba(16, 12, 28, 0.94) 50%, rgba(7, 6, 12, 0.96) 100%);
+}
+
+.trusted-wave-top {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+}
+
+.trusted-strip__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding-block: 22px;
+  padding-inline: clamp(20px, 4.5vw, 72px);
+}
+
+.trusted-strip__heading {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.22rem, 1.85vw, 1.68rem);
+  line-height: 1.12;
+  color: var(--color-soft-white);
+  padding-right: 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.trusted-marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.trusted-marquee-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  white-space: nowrap;
+  animation: heroContinuousMarquee 26s linear infinite;
+}
+
+.trusted-marquee-track--paused {
+  animation-play-state: paused;
+}
+
+.trusted-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-soft-white);
+  padding-inline: 34px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  transition: color var(--transition-fast);
+}
+
+.trusted-item:hover {
+  color: var(--color-lavender);
+}
+
+.marquee-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(13, 11, 20, 0.72);
+  color: var(--color-chrome-silver);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.marquee-toggle-btn:hover {
+  border-color: var(--color-lavender);
+  color: var(--color-lavender);
+}
+
+@keyframes heroContinuousMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-bg-media__img {
+    object-position: 72% 40%;
+  }
+
+  .hero-optical-arc-wrap,
+  .hero-hotspot,
+  .hero-hotspot-popover {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 620px;
+  }
+
+  .hero-bg-stage {
+    padding-top: 116px;
+    padding-bottom: 40px;
+    align-items: flex-start;
+  }
+
+  .hero-bg-media__img {
+    object-position: 78% 35%;
+    opacity: 0.72;
+  }
+
+  .hero-bg-scrim {
+    background: linear-gradient(180deg, rgba(5, 5, 7, 0.65) 0%, rgba(5, 5, 7, 0.55) 50%, rgba(5, 5, 7, 0.88) 100%);
+  }
+
+  .trusted-strip__inner {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+
+  .trusted-strip__heading {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-right: 0;
+    padding-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trusted-marquee-track {
+    animation: none;
+    transform: none;
+    flex-wrap: nowrap;
+    width: auto;
+  }
+
+  .hero-bubble-cursor,
+  .hero-hotspot {
+    animation: none;
+  }
+
+  .hero-bubble-cursor {
+    display: none;
+  }
+}
